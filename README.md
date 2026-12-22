@@ -1,72 +1,39 @@
-# Sales Report Automation
+# Universal Excel Analyzer 📊
 
-A Python-based web application that automates sales data
-analysis, visualization, and Excel report generation.
+Turn raw Excel data into clear, actionable insights.
 
-## Features
+A lightweight web application that automates data cleaning,
+analysis, visualization, and Excel reporting — without
+requiring users to write a single line of code.
 
-- Upload Excel sales data
-- Automatic data cleaning and validation
-- Revenue and sales quantity calculation
-- Interactive sales dashboard
-- Product-based sales analysis
-- Monthly sales trend visualization
-- Download processed reports in Excel format
+## What You Can Do
 
-## Technologies
+- Upload and explore Excel files
+- Clean and analyze data automatically
+- Visualize key metrics and trends
+- Generate and download Excel reports
 
-- Python
-- Pandas
-- Streamlit
-- Openpyxl
-- Git & GitHub
+## Live Demo
 
-## Project Structure
+[Try the application](https://sales-report-automation-shon25.streamlit.app/)
 
-```text
-sales-report-automation/
-├── data/
-│   └── sample_sales.xlsx
-├── analysis.py
-├── app.py
-├── create_sample.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+## Built With
 
-## Installation
+Python · Pandas · Streamlit · Openpyxl
 
-Clone the repository:
+## Run Locally
 
 ```bash
 git clone https://github.com/shon2515/sales-report-automation.git
 cd sales-report-automation
-```
-
-Install the required libraries:
-
-```bash
 pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
 streamlit run app.py
 ```
 
-## How It Works
-
-1. Upload an Excel file containing sales data.
-2. The application cleans and validates the data.
-3. Sales metrics and charts are generated automatically.
-4. Download the processed Excel report.
-
 ## Author
 
-Shakhzod Boymatov
+**Shakhzod Boymatov**
 
-AI Research Engineer | Machine Learning | Python Automation
+AI Research Engineer | PhD Student in MIS
 
-GitHub: https://github.com/shon2515
+[GitHub](https://github.com/shon2515)
