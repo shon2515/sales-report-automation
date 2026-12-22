@@ -1,25 +1,29 @@
-# Universal Excel Analyzer 📊
+# Smart Data Analysis Assistant
 
-Turn raw Excel data into clear, actionable insights.
+Explore, understand, and analyze your data without writing code.
 
-A lightweight web application that automates data cleaning,
-analysis, visualization, and Excel reporting — without
-requiring users to write a single line of code.
-
-## What You Can Do
-
-- Upload and explore Excel files
-- Clean and analyze data automatically
-- Visualize key metrics and trends
-- Generate and download Excel reports
+An interactive analytics platform built with Python and Streamlit,
+combining business intelligence, statistical analysis, and machine
+learning in a single workspace.
 
 ## Live Demo
 
-[Try the application](https://sales-report-automation-shon25.streamlit.app/)
+[Launch Smart Data Analysis Assistant](https://sales-report-automation-shon25.streamlit.app/)
 
-## Built With
+Try the built-in sample dataset or upload your own Excel or CSV file.
 
-Python · Pandas · Streamlit · Openpyxl
+## Key Features
+
+- **Business Intelligence** — revenue, profit, orders, and KPI dashboards.
+- **Data Quality** — missing values, duplicates, and outlier detection.
+- **Advanced Analytics** — statistical analysis, correlation, and interactive charts.
+- **Forecasting** — time series predictions and model evaluation.
+- **Machine Learning** — regression, anomaly detection, K-Means, and RFM analysis.
+- **Reporting** — automated Excel report generation.
+
+## Technologies
+
+Python · Pandas · Streamlit · Plotly · Scikit-learn · SciPy
 
 ## Run Locally
 
@@ -30,10 +34,16 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Project Development
+
+- **V1** — Excel Report Automation
+- **V2** — Advanced Analytics & Interactive Dashboard
+- **V3** — Business Intelligence & Machine Learning
+
 ## Author
 
 **Shakhzod Boymatov**
 
 AI Research Engineer | PhD Student in MIS
 
-[GitHub](https://github.com/shon2515)
+[GitHub Profile](https://github.com/shon2515)
