@@ -9,6 +9,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from ml_ui import business_dashboard, ml_workspace
 from analysis import (
     prepare_data, sample_data, numeric_data, summarize, quality_metrics,
     group_analysis, trend_analysis, outlier_report, make_report, parse_dates,
@@ -18,7 +19,7 @@ st.set_page_config(page_title="Smart Data Analysis Assistant", page_icon="📊",
 
 st.markdown("""
 <style>
-.block-container {max-width: 1440px; padding-top: 2rem; padding-bottom: 3rem;}
+.block-container {max-width: 1650px; padding-top: 2rem; padding-bottom: 3rem;}
 [data-testid="stMetric"] {
     border: 1px solid rgba(110,130,154,.22); border-radius: 13px;
     padding: 17px 16px; min-height: 110px;
@@ -66,7 +67,7 @@ def group_chart(grouped, chart_kind, top_n):
 st.sidebar.title("Smart Data")
 st.sidebar.caption("ANALYSIS ASSISTANT")
 page = st.sidebar.radio("Workspace", [
-    "Overview", "Data Explorer", "Data Quality", "Advanced Analysis", "Export Reports"
+    "Overview", "Business Dashboard", "Data Explorer", "Data Quality", "Advanced Analysis", "Machine Learning", "Export Reports"
 ], label_visibility="collapsed", key="navigation")
 st.sidebar.divider()
 source = st.sidebar.radio("Data source", ["Try sample dataset", "Upload own file"], key="source")
@@ -225,6 +226,12 @@ if page == "Overview":
         st.caption("Rule-based descriptive insights, not AI-generated conclusions or predictions.")
     st.subheader("Data preview")
     st.dataframe(df.head(30), width="stretch", hide_index=True)
+
+elif page == "Business Dashboard":
+    business_dashboard(df, show_chart)
+
+elif page == "Machine Learning":
+    ml_workspace(df, show_chart)
 
 elif page == "Data Explorer":
     st.subheader("Explore the current dataset")

@@ -39,6 +39,7 @@ def sample_data():
                        for c in categories]) + rng.normal(0, .07, n)
     df = pd.DataFrame({
         "Order ID": [f"D-{i+1:04d}" for i in range(n)],
+        "Customer ID": [f"C-{i:03d}" for i in rng.integers(1,61,n)],
         "Order Date": pd.Timestamp("2025-01-01") + pd.to_timedelta(rng.integers(0, 365, n), unit="D"),
         "Category": categories,
         "Product": [p[0] for p in products],
