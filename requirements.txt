@@ -1,5 +1,9 @@
-streamlit
-pandas
+streamlit>=1.55
+pandas>=2.1
+numpy
+plotly
+scipy
+scikit-learn
 openpyxl
 xlrd
 xlsxwriter
