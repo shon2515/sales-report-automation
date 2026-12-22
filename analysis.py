@@ -1,63 +1,70 @@
 import pandas as pd
+from io import BytesIO
 
 
-def analyze_sales(file):
+def summarize(df):
 
-    df = pd.read_excel(file)
+    profile = pd.DataFrame({
+        "Column": [str(c) for c in df.columns],
+        "Type": df.dtypes.astype(str).tolist(),
+        "Missing": df.isna().sum().tolist(),
+        "Unique": df.nunique().tolist()
+    })
 
-    original_count = len(df)
+    numeric = df.select_dtypes(include="number")
 
-    # Normalize column names
-    df.columns = df.columns.str.strip().str.lower()
-
-    required = [
-        "date", "product",
-        "quantity", "unit_price"
-    ]
-
-    # Check required columns
-    if not set(required).issubset(df.columns):
-        raise ValueError("Required columns are missing.")
-
-    # Convert data types
-    df["date"] = pd.to_datetime(
-        df["date"], errors="coerce"
+    stats = (
+        numeric.describe().T
+        if not numeric.empty
+        else pd.DataFrame()
     )
 
-    df["product"] = (
-        df["product"].astype("string").str.strip()
-    )
+    return profile, stats
 
-    for col in ["quantity", "unit_price"]:
-        df[col] = pd.to_numeric(
-            df[col], errors="coerce"
+
+def make_report(df, profile, stats, grouped, monthly):
+
+    output = BytesIO()
+
+    with pd.ExcelWriter(
+        output,
+        engine="xlsxwriter",
+        engine_kwargs={
+            "options": {
+                "strings_to_formulas": False,
+                "strings_to_urls": False
+            }
+        }
+    ) as writer:
+
+        df.to_excel(
+            writer,
+            sheet_name="Data",
+            index=False
         )
 
-    # Remove invalid rows
-    df = df.dropna(subset=required)
+        profile.to_excel(
+            writer,
+            sheet_name="Column Profile",
+            index=False
+        )
 
-    df = df[
-        (df["product"] != "") &
-        (df["quantity"] > 0) &
-        (df["quantity"] < float("inf")) &
-        (df["unit_price"] >= 0) &
-        (df["unit_price"] < float("inf"))
-    ].copy()
+        if not stats.empty:
+            stats.to_excel(
+                writer,
+                sheet_name="Numeric Summary"
+            )
 
-    # Calculate sales
-    df["sales"] = df["quantity"] * df["unit_price"]
+        if grouped is not None:
+            grouped.to_excel(
+                writer,
+                sheet_name="Group Analysis"
+            )
 
-    removed_rows = original_count - len(df)
+        if monthly is not None:
+            monthly.to_excel(
+                writer,
+                sheet_name="Monthly Trend"
+            )
 
-    return df, removed_rows
-
-
-if __name__ == "__main__":
-
-    df, removed = analyze_sales(
-        "data/sample_sales.xlsx"
-    )
-
-    print(df)
-    print("Total Sales:", df["sales"].sum())
-    print("Removed Rows:", removed)
+    return output.getvalue()
